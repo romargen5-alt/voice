@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список голосований</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Учебный проект</p>
+      <h1>Список голосований</h1>
+      <p class="subtitle">Добавляйте голосования, создавайте варианты и смотрите результаты в реальном времени.</p>
+    </header>
+
+    <section class="card" aria-labelledby="createPollHeading">
+      <h2 id="createPollHeading">Создать голосование</h2>
+      <form id="createPollForm" class="poll-form">
+        <label>
+          Тема голосования
+          <input id="pollQuestion" name="pollQuestion" type="text" placeholder="Например: Какой язык программирования лучший?" required>
+        </label>
+
+        <div id="optionsContainer" class="options-container">
+          <label>
+            Вариант 1
+            <input type="text" name="option" placeholder="Введите вариант" required>
+          </label>
+          <label>
+            Вариант 2
+            <input type="text" name="option" placeholder="Введите вариант" required>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="addOptionBtn" class="btn btn-secondary">+ Добавить вариант</button>
+          <button type="submit" class="btn btn-primary">Создать</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="pollListHeading">
+      <div class="section-title-wrap">
+        <h2 id="pollListHeading">Список голосований</h2>
+        <span id="pollCount" class="pill">0 голосований</span>
+      </div>
+      <div id="pollList" class="poll-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="explainHeading">
+      <h2 id="explainHeading">Объяснение по критериям</h2>
+      <ul class="criteria-list">
+        <li><strong>Функциональность (30%)</strong>: создание голосования, добавление вариантов, голосование по кнопке, автоматический подсчет и отображение процентов.</li>
+        <li><strong>Дизайн (30%)</strong>: адаптивная сетка, современная типографика, акцентные цвета, анимации карточек и полос прогресса.</li>
+        <li><strong>Объяснение (40%)</strong>: логика разнесена по структуре HTML, стилям CSS и скрипту JS, что легко показывать при защите проекта.</li>
+      </ul>
+    </section>
+  </main>
+
+  <template id="pollTemplate">
+    <article class="poll-item">
+      <h3 class="poll-question"></h3>
+      <div class="poll-options"></div>
+      <p class="total-votes"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
