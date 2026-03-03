@@ -1,0 +1,263 @@
+:root {
+  --bg: #f8f6f2;
+  --card: rgba(255, 255, 255, 0.82);
+  --text: #152238;
+  --muted: #526277;
+  --accent: #f45d48;
+  --accent-dark: #cb4533;
+  --line: #dbe1ea;
+  --shadow: 0 15px 35px rgba(16, 30, 56, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  background: radial-gradient(circle at 20% 15%, #fff2d6 0%, transparent 40%),
+              radial-gradient(circle at 80% 5%, #ffd4cc 0%, transparent 45%),
+              var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(50px);
+}
+
+.bg-shape-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(107, 196, 255, 0.2);
+  top: -120px;
+  right: -80px;
+}
+
+.bg-shape-2 {
+  width: 280px;
+  height: 280px;
+  background: rgba(244, 93, 72, 0.15);
+  bottom: -100px;
+  left: -60px;
+}
+
+.container {
+  width: min(960px, 92%);
+  margin: 0 auto;
+  padding: 38px 0 56px;
+}
+
+.hero {
+  margin-bottom: 20px;
+  animation: fade-up 0.7s ease;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+h1 {
+  margin: 6px 0 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  margin-top: 16px;
+  animation: fade-up 0.7s ease;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+label {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #79a9ff;
+  box-shadow: 0 0 0 4px rgba(121, 169, 255, 0.18);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-secondary {
+  background: #e8eef8;
+  color: #26476e;
+}
+
+.section-title-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  background: #eaf1fb;
+  color: #355b8a;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.poll-list {
+  display: grid;
+  gap: 12px;
+}
+
+.poll-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: fade-up 0.4s ease;
+}
+
+.poll-question {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.option-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.option-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.progress {
+  height: 9px;
+  border-radius: 999px;
+  background: #e9eef6;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #ff8f59, var(--accent));
+  transition: width 0.35s ease;
+}
+
+.vote-btn {
+  border: 1px solid #ffe4df;
+  background: #fff;
+  color: var(--accent-dark);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.total-votes {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.criteria-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #314357;
+}
+
+.criteria-list li + li {
+  margin-top: 8px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .option-row {
+    grid-template-columns: 1fr;
+  }
+
+  .vote-btn {
+    width: 100%;
+  }
+}
